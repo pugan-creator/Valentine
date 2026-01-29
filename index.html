@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divisha ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(#ffe6ee,#ffd6e5);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+section{
+  min-height:100vh;
+  padding:60px 20px;
+}
+
+h1{
+  color:#c2185b;
+  font-size:2.2em;
+}
+
+p{
+  font-size:1.1em;
+  color:#444;
+}
+
+button{
+  background:#e91e63;
+  color:white;
+  border:none;
+  padding:15px 30px;
+  border-radius:30px;
+  font-size:1em;
+  cursor:pointer;
+}
+
+.photo{
+  width:85%;
+  max-width:350px;
+  border-radius:20px;
+  margin:25px 0;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.95);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{bottom:-10px;opacity:1;}
+  to{bottom:110%;opacity:0;}
+}
+
+/* Bears animation */
+.bears{
+  font-size:3em;
+  margin:30px 0;
+  animation:hug 2s infinite alternate;
+}
+
+@keyframes hug{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:red;
+  top:-10px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="Divisha2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<section>
+  <h1>Divisha ❤️</h1>
+  <p>Thank you for choosing me.</p>
+  <p>No matter the distance,<br>my heart always walks toward you.</p>
+  <button onclick="next()">Tap this ❤️</button>
+</section>
+
+<!-- ROSE DAY -->
+<section>
+  <h1>🌹 Rose Day</h1>
+  <p>Every rose reminds me of you.</p>
+  <div class="bears">🐻🌹🐻‍❄️</div>
+</section>
+
+<!-- PROPOSE DAY -->
+<section>
+  <h1>💍 Propose Day</h1>
+  <p>Will you be mine… always?</p>
+  <div class="bears">🐻💍🐻‍❄️</div>
+</section>
+
+<!-- CHOCOLATE DAY -->
+<section>
+  <h1>🍫 Chocolate Day</h1>
+  <p>I ate your chocolate btw 😌</p>
+  <div class="bears">🐻🍫🐻‍❄️</div>
+</section>
+
+<!-- HUG DAY -->
+<section>
+  <h1>🤗 Hug Day</h1>
+  <p>Long distance… but my hug reaches you.</p>
+  <div class="bears">🐻🤗🐻‍❄️</div>
+</section>
+
+<!-- KISS DAY -->
+<section>
+  <h1>💋 Kiss Day</h1>
+  <p>You wear my kisses better than me.</p>
+
+  <!-- IMPORTANT: filename must match exactly -->
+  <img src="kiss.JPG" class="photo">
+
+  <div class="bears">🐻💋🐻‍❄️</div>
+</section>
+
+<!-- VALENTINE -->
+<section>
+  <h1>❤️ Happy Valentine’s Day ❤️</h1>
+  <p>
+    நீ அருகில் இல்லாத நாட்களிலும்<br>
+    என் மனம் உன்னோடு தான் இருக்கிறது.
+  </p>
+</section>
+
+<script>
+let current = 0;
+const sections = document.querySelectorAll("section");
+
+function next(){
+  current++;
+  sections[current].scrollIntoView({behavior:"smooth"});
+
+  // Hearts
+  for(let i=0;i<10;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+
+// Confetti on Valentine
+window.addEventListener("scroll",()=>{
+  if(window.scrollY > document.body.scrollHeight-1200){
+    for(let i=0;i<30;i++){
+      let c=document.createElement("div");
+      c.className="confetti";
+      c.style.left=Math.random()*100+"%";
+      c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
